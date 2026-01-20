@@ -1,0 +1,134 @@
+.actions-menu {
+    width: 140px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0px 3px 8px rgba(46, 20, 1, 0.20);
+    overflow: hidden; /* Keeps corners rounded */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Menu Items (Buttons) */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 16px;
+    
+    background: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    
+    /* Typography */
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 19.6px;
+    color: var(--border-color);
+    
+    transition: background 0.1s;
+}
+
+.menu-item:hover {
+    background-color: #F7F3F0; /* Slight hover state */
+}
+
+/* Icon Sizing */
+.menu-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Divider Line */
+.menu-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+/* --- Card Menu Component --- */
+
+/* Wrapper for relative positioning */
+.menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* The Trigger Button (3 Dots) */
+.card-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.card-menu-btn:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+.card-menu-btn img {
+    width: 20px; /* Adjust size of 3 dots icon */
+    height: 20px;
+}
+
+/* The Dropdown Container */
+.actions-menu {
+    position: absolute;
+    right: 0; /* Aligns to right edge of button */
+    bottom: 100%; /* Opens ABOVE the button by default (change to top: 100% for below) */
+    margin-bottom: 8px; /* Spacing */
+    z-index: 10;
+    
+    width: 140px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0px 3px 8px rgba(46, 20, 1, 0.20);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Menu Items */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 16px;
+    background: white;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    
+    /* Typography */
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--border-color);
+    transition: background 0.1s;
+}
+
+.menu-item:hover {
+    background-color: #F7F3F0;
+}
+
+.menu-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.menu-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border-color);
+}

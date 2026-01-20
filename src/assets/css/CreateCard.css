@@ -1,0 +1,307 @@
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* REDUCED: Pulls the dashboard up closer to the header */
+    margin-bottom: 16px; 
+    padding-top: 8px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.main-logo {
+    height: 36px; /* Slightly smaller logo */
+    width: auto;
+    display: block;
+}
+
+.nav-toggle {
+    display: flex;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    padding: 3px; /* Slightly tighter */
+    box-shadow: 2px 2px 0 var(--border-color);
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+    padding: 8px 16px; /* Smaller button padding */
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--border-color);
+    font-size: 14px; /* Slightly smaller text */
+    transition: background 0.2s;
+}
+
+.nav-btn.active {
+    background-color: var(--btn-yellow);
+    border: 1px solid var(--border-color);
+}
+
+/* Wrapper to center content and limit width */
+.create-wrapper {
+    width: 100%;
+    max-width: 800px; /* Slightly narrower than dashboard for focus */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* The Main Form Container */
+.form-card {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    
+    /* The specific Neubrutalist border from your snippet */
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-right: 4px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Form Inputs */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--border-color);
+}
+
+.input-field {
+    width: 100%;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: var(--border-color);
+    outline: none;
+    transition: border-width 0.1s;
+}
+
+.input-field::placeholder {
+    color: var(--text-muted);
+}
+
+.input-field:focus {
+    /* Thicken border on focus for feedback */
+    border-width: 2px;
+    padding: 15px; /* Adjust padding so text doesn't jump */
+}
+
+.textarea-field {
+    height: 100px;
+    resize: vertical; /* Allow user to resize vertically only */
+}
+
+/* Create Button */
+.form-actions {
+    display: flex;
+    justify-content: flex-start; /* Aligns button to left */
+}
+
+.btn-primary-action {
+    background-color: var(--btn-yellow);
+    color: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-primary-action:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+/* The Plus Icon inside the button */
+.plus-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+    background-color: var(--border-color);
+    color: var(--btn-yellow); /* Contrast color */
+    border-radius: 2px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Bottom List Section */
+.list-section {
+    text-align: center;
+    padding: 20px;
+}
+
+.list-section h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--border-color);
+}
+
+.list-section p {
+    color: var(--text-muted); /* Your muted brown color */
+    font-size: 16px;
+}
+
+/* --- Create Page: Compact Version --- */
+
+/* Wrapper: Matches the dashboard max-width logic but narrower for focus */
+.create-wrapper {
+    width: 100%;
+    max-width: 700px; /* Slightly narrower to look good on the compact screen */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Reduced from 32px */
+}
+
+/* The Main Form Card */
+.form-card {
+    background: white;
+    padding: 24px; /* Reduced from 32px */
+    border-radius: 16px;
+    
+    /* Keep the thick borders, but they look tighter now */
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-right: 4px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Reduced from 24px */
+}
+
+/* Form Inputs */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Tighter label spacing */
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 14px; /* Reduced from 16px */
+    color: var(--border-color);
+}
+
+.input-field {
+    width: 100%;
+    padding: 10px 14px; /* Compact padding */
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px; /* Matches the rest of the UI */
+    color: var(--border-color);
+    outline: none;
+    transition: border-width 0.1s;
+}
+
+.input-field::placeholder {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.input-field:focus {
+    border-width: 2px;
+    padding: 9px 13px; /* Adjust to prevent jump */
+}
+
+.textarea-field {
+    height: 80px; /* Reduced height from 100px */
+    resize: vertical;
+}
+
+/* Create Button */
+.form-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 8px;
+}
+
+.btn-primary-action {
+    background-color: var(--btn-yellow);
+    color: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    
+    /* Matches the 'btn-secondary' size from your snippet */
+    padding: 10px 20px; 
+    font-size: 14px;
+    font-weight: 600;
+    
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-primary-action:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+.plus-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 14px; /* Smaller icon */
+    height: 14px;
+    background-color: var(--border-color);
+    color: var(--btn-yellow);
+    border-radius: 2px;
+    font-size: 12px;
+    line-height: 1;
+}
+
+/* Bottom List Section */
+.list-section {
+    text-align: center;
+    padding: 10px; /* Very minimal padding */
+}
+
+.list-section h2 {
+    font-size: 20px; /* Reduced from 24px */
+    margin-bottom: 6px;
+    color: var(--border-color);
+    margin-top: 0;
+}
+
+.list-section p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0;
+}

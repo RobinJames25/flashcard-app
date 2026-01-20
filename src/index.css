@@ -1,0 +1,908 @@
+:root {
+    --bg-color: #F8F3ED;
+    --border-color: #2D1B08;
+    --text-muted: #6D5B4D;
+    
+    /* UI Colors */
+    --btn-yellow: #F8CB46;
+    --stat-blue: #92ADEB;
+    --stat-teal: #47D9C9;
+    --stat-pink: #F073A3;
+    --stat-magenta: #FC8AE5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--border-color);
+    margin: 0;
+    /* REDUCED: Less padding around the edges */
+    padding: 16px 24px;
+    height: 100vh; /* Optional: Hints that we want a full-screen app feel */
+    overflow-x: hidden;
+}
+
+/* --- Update Card Modal --- */
+
+/* Dark Overlay Background */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 20, 1, 0.7); /* The opacity: 0.70 from your design */
+    z-index: 1000; /* High z-index to sit on top */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* The Modal Box */
+.edit-modal {
+    width: 100%;
+    max-width: 600px;
+    background: var(--white);
+    padding: 32px;
+    border-radius: 16px;
+    
+    /* Neobrutalist Borders */
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-right: 4px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Modal Header */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--border-color);
+    margin: 0;
+}
+
+/* Close Button (X) */
+.btn-close {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-close:hover {
+    background-color: #F7F3F0;
+    border-radius: 4px;
+}
+
+/* Form Styles are reused from CreateCard, but ensuring specific overrides */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Action Row (Right Aligned) */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Delete Confirmation Modal --- */
+
+/* Reusing .modal-overlay from previous step, ensure it exists */
+
+.delete-modal {
+    width: 100%;
+    max-width: 500px; /* Slightly narrower than edit modal for better focus */
+    background: var(--white);
+    border-radius: 16px;
+    
+    /* Neobrutalist Borders */
+    border-left: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    border-right: 4px solid var(--border-color);
+    border-bottom: 4px solid var(--border-color);
+    
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Keeps content inside rounded corners */
+    animation: scaleUp 0.2s ease-out;
+}
+
+.delete-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.delete-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--border-color);
+    line-height: 1.2;
+}
+
+.delete-content p {
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0;
+    color: var(--border-color);
+}
+
+.delete-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    width: 100%;
+}
+
+.delete-actions {
+    padding: 12px 24px 16px; /* Specific padding from design */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--white);
+}
+
+/* Specific Button Styles for this Modal */
+.btn-cancel {
+    padding: 10px 16px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--border-color);
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.btn-cancel:hover {
+    background: #F7F3F0;
+}
+
+.btn-delete {
+    padding: 10px 20px;
+    background: var(--btn-yellow);
+    border: 1px solid var(--border-color);
+    box-shadow: 2px 2px 0 var(--border-color);
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--border-color);
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-delete:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* --- Global Header Styles --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 0 20px; /* Optional: adds gutter if screen is narrow */
+}
+
+.mode-switch {
+    background: white;
+    border: 2px solid var(--border-color);
+    box-shadow: 2px 2px 0 var(--border-color);
+    border-radius: 999px;
+    padding: 4px;
+    display: flex;
+    gap: 4px;
+}
+
+.nav-btn {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid transparent; /* Reserve space */
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--border-color);
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.nav-btn.active {
+    background-color: var(--btn-yellow);
+    border: 1px solid var(--border-color);
+}
+
+.logo-icon {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+/* --- Study Mode Specific Styles --- */
+/* --- 1. Variables & Reset --- */
+:root {
+    --bg-color: #F8F3ED;
+    --border-color: #2D1B08;
+    --text-muted: #6D5B4D;
+    
+    /* UI Colors */
+    --btn-yellow: #F8CB46;
+    --stat-blue: #92ADEB;
+    --stat-teal: #47D9C9;
+    --stat-pink: #F073A3;
+    --stat-magenta: #FC8AE5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--border-color);
+    margin: 0;
+    /* REDUCED: Less padding around the edges */
+    padding: 16px 24px;
+    height: 100vh; /* Optional: Hints that we want a full-screen app feel */
+    overflow-x: hidden;
+}
+
+/* --- 2. Header & Logo --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* REDUCED: Pulls the dashboard up closer to the header */
+    margin-bottom: 16px; 
+    padding-top: 8px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.main-logo {
+    height: 36px; /* Slightly smaller logo */
+    width: auto;
+    display: block;
+}
+
+/* --- 3. Navigation Toggle --- */
+.nav-toggle {
+    display: flex;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    padding: 3px; /* Slightly tighter */
+    box-shadow: 2px 2px 0 var(--border-color);
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+    padding: 8px 16px; /* Smaller button padding */
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--border-color);
+    font-size: 14px; /* Slightly smaller text */
+    transition: background 0.2s;
+}
+
+.nav-btn.active {
+    background-color: var(--btn-yellow);
+    border: 1px solid var(--border-color);
+}
+
+/* --- 4. Main Dashboard Layout --- */
+.dashboard {
+    display: flex;
+    /* REDUCED: Brings the sidebar closer to the main panel */
+    gap: 20px; 
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: stretch; /* Keeps panels equal height */
+    flex-wrap: wrap;
+}
+
+/* Left Panel */
+.main-panel {
+    flex: 3; /* Give main panel more width ratio */
+    min-width: 300px;
+    background: white;
+    border: 2px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--border-color);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    /* REDUCED: Lower minimum height to prevent forcing scroll on small screens */
+    min-height: 500px; 
+}
+
+.toolbar {
+    /* REDUCED: Less padding inside the card header */
+    padding: 16px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.pill-btn {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 6px 14px; /* Smaller buttons */
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.checkbox-label {
+    font-weight: 500;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.divider {
+    border: none;
+    height: 1px;
+    background-color: #F7F3F0;
+    margin: 0;
+    width: 100%;
+}
+
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px; /* Reduced padding */
+}
+
+.empty-state h2 {
+    font-size: 20px; /* Smaller header */
+    margin-bottom: 6px;
+    margin-top: 0;
+}
+
+.empty-state p {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 350px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.btn-secondary {
+    display: inline-flex;       /* Added */
+    align-items: center;        /* Added */
+    gap: 8px;                   /* Added */
+    
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 14px;
+    box-shadow: 2px 2px 0 var(--border-color);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s;
+}
+
+/* 2. Control the size of icons inside BOTH buttons */
+.btn-primary-action img,
+.btn-secondary img {
+    width: 16px;  /* Matches the 14px font size well */
+    height: 16px;
+    display: block; /* Prevents extra line-height spacing */
+    object-fit: contain;
+}
+
+.btn-secondary:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+/* --- 5. Statistics Sidebar --- */
+.stats-sidebar {
+    flex: 1;
+    min-width: 240px;
+    background: white;
+    border: 2px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--border-color);
+    border-radius: 16px;
+    /* REDUCED: Less internal padding */
+    padding: 16px; 
+}
+
+.stats-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+
+.stat-list {
+    display: flex;
+    flex-direction: column;
+    /* REDUCED: Tighter spacing between stat cards */
+    gap: 12px; 
+}
+
+.stat-card {
+    display: flex;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.stat-text {
+    flex: 1;
+    /* REDUCED: Compact padding inside stats */
+    padding: 12px 16px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-text span {
+    font-weight: 500;
+    font-size: 13px;
+    margin-bottom: 2px;
+    color: var(--text-muted);
+}
+
+.stat-text strong {
+    font-size: 24px; /* Smaller number font */
+    line-height: 1;
+    color: var(--border-color);
+}
+
+.stat-visual {
+    width: 60px; /* Narrower visual bar */
+    border-left: 2px solid var(--border-color);
+}
+
+/* Color Modifiers */
+.stat-visual.blue { background-color: var(--stat-blue); }
+.stat-visual.teal { background-color: var(--stat-teal); }
+.stat-visual.pink { background-color: var(--stat-pink); }
+.stat-visual.magenta { background-color: var(--stat-magenta); }
+/* Container for the card and buttons */
+.study-area {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    flex: 1; /* Fills available space */
+    justify-content: center;
+}
+
+/* The Pink Flashcard */
+.flashcard-active {
+    width: 100%;
+    max-width: 700px;
+    height: 320px; /* Fixed height for consistency */
+    background-color: var(--stat-pink); /* Use the pink variable #F073A3 or #FC8AE5 */
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 2px 2px 0 var(--border-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    overflow: hidden;
+    text-align: center;
+    
+    /* Optional: Subtle grid pattern background */
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Typography inside card */
+.card-tag {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 1px 1px 0 var(--border-color);
+    z-index: 2;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2;
+}
+
+.card-question {
+    font-size: 32px; /* Large readable text */
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.card-hint {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.8;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Progress Bar inside Card */
+.card-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.progress-track {
+    width: 60px;
+    height: 6px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--border-color);
+}
+
+/* Decorative Shapes (The floating squares) */
+.deco-shape {
+    position: absolute;
+    border: 1px solid var(--border-color);
+    box-shadow: 1px 1px 0 var(--border-color);
+}
+
+.shape-blue {
+    width: 24px;
+    height: 24px;
+    background-color: var(--stat-blue);
+    right: 40px;
+    top: 40px;
+}
+
+.shape-yellow {
+    width: 32px;
+    height: 32px;
+    background-color: var(--btn-yellow);
+    left: 30px;
+    bottom: 40px;
+    transform: rotate(-25deg);
+}
+
+/* Action Buttons Row */
+.action-row {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-icon-box {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 16px; 
+    height: 16px;
+    background: black;
+    color: white;
+    font-size: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+}
+
+/* Footer Navigation */
+.nav-footer {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-info {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-primary-action {
+    /* Layout & Text */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--border-color);
+    
+    /* Color & Border (Matches Study Mode button) */
+    background-color: var(--btn-yellow); 
+    border: 2px solid var(--border-color); /* slightly thicker for main action */
+    
+    /* Interaction */
+    box-shadow: 2px 2px 0 var(--border-color);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-primary-action:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--border-color);
+}
+
+/* Update the pill-btn to use Flexbox for alignment */
+.pill-btn {
+    /* Flexbox for Icon + Text Alignment */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Consistent space between text and icon */
+    
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--border-color); /* Ensure text color is explicit */
+    transition: background 0.2s;
+}
+
+/* Control the size of icons inside pill buttons */
+.pill-btn img {
+    width: 14px; /* Fits perfectly with 13px font */
+    height: 14px;
+    display: block; /* Removes phantom spacing */
+    object-fit: contain;
+}
+
+/* Optional: Add hover effect for better UX */
+.pill-btn:hover {
+    background-color: #F7F3F0;
+}
+
+/* Update .stat-visual to center the new icons */
+.stat-visual {
+    width: 60px;
+    border-left: 2px solid var(--border-color);
+    
+    /* Flexbox to center the icon horizontally and vertically */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Control the size of the icons inside the colored boxes */
+.stat-visual img {
+    width: 28px;  /* Adjusts icon size relative to the 60px box */
+    height: 28px;
+    display: block;
+    object-fit: contain;
+    
+    /* Optional: If your icons are black and you want them white/colored, 
+       you'd need to use SVG filters or inline SVGs. 
+       For now, this assumes the images are already the correct color. */
+}
+
+/* --- Study Mode Card Styles --- */
+
+/* Default State (Question - Pink) */
+.flashcard-active {
+    width: 100%;
+    max-width: 700px;
+    height: 360px; /* Increased height based on your design */
+    background-color: var(--stat-pink);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 2px 2px 0 var(--border-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Revealed State (Answer - Blue) */
+.flashcard-active.revealed {
+    background-color: var(--stat-blue); /* #92ADEB */
+}
+
+/* Internal Pattern for Revealed State (The grid lines) */
+.flashcard-active.revealed::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Simulating the opacity: 0.10 outline pattern from your design */
+    background-image: 
+        linear-gradient(var(--border-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+    background-size: 40px 40px; /* Adjust size of grid squares */
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* Decorative Shapes (Dynamic based on state) */
+.deco-shape {
+    position: absolute;
+    border: 1px solid var(--border-color);
+    box-shadow: 1px 1px 0 var(--border-color);
+    transition: all 0.3s ease;
+}
+
+/* Question State Shapes */
+.flashcard-active:not(.revealed) .shape-1 {
+    width: 24px; height: 24px;
+    background-color: var(--stat-blue);
+    right: 40px; top: 40px;
+}
+
+.flashcard-active:not(.revealed) .shape-2 {
+    width: 32px; height: 32px;
+    background-color: var(--btn-yellow);
+    left: 30px; bottom: 40px;
+    transform: rotate(-25deg);
+}
+
+/* Answer State Shapes (Matches your design) */
+.flashcard-active.revealed .shape-1 {
+    /* The Pink Square/Circle in top right */
+    width: 24px; height: 24px;
+    background-color: var(--stat-pink); /* #FC8AE5 */
+    right: 40px; top: 40px;
+    border-radius: 0; /* Or 50% if it looked circular */
+}
+
+.flashcard-active.revealed .shape-2 {
+    /* The Yellow Rotated Square in bottom left */
+    width: 32px; height: 32px;
+    background-color: var(--btn-yellow);
+    left: 30px; bottom: 40px;
+    transform: rotate(-25deg);
+}
+
+/* Typography Updates */
+.card-label {
+    opacity: 0.8;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.card-main-text {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--border-color);
+}
+
+/* --- Mastered State (Teal) --- */
+.flashcard-active.mastered {
+    background-color: var(--stat-teal); /* #47D9C9 */
+}
+
+/* Hide the normal progress bar when mastered */
+.flashcard-active.mastered .card-progress {
+    display: none;
+}
+
+/* Mastered Badge (Top Right) */
+.mastered-badge {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--stat-teal);
+    border: 1px solid var(--border-color);
+    box-shadow: 1px 1px 0 var(--border-color);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 5;
+}
+
+.mastered-badge img {
+    width: 14px;
+    height: 14px;
+}
+
+/* Decorative Shapes for Mastered State */
+.flashcard-active.mastered .shape-1 {
+    /* Blue Square */
+    width: 24px; height: 24px;
+    background-color: var(--stat-blue);
+    right: unset; left: 722px; top: 40px; /* Adjusted based on your HTML */
+    border: 0.75px solid var(--border-color);
+}
+
+.flashcard-active.mastered .shape-2 {
+    /* Yellow Rotated Square */
+    width: 32px; height: 32px;
+    background-color: var(--btn-yellow);
+    transform: rotate(-25deg);
+    border: 0.48px solid var(--border-color);
+}

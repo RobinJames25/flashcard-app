@@ -1,0 +1,288 @@
+:root {
+    /* Color Palette */
+    --bg-color: #F7F3F0;
+    --text-dark: #2E1401;
+    --text-light: #6D5B4D;
+    --white: #FFFFFF;
+    --yellow: #F8CB46;
+    --teal: #47D9C9; /* For Mastered state */
+    
+    /* Neobrutalist Borders & Shadows */
+    --border-thin: 1px solid var(--text-dark);
+    --border-thick: 2px solid var(--text-dark);
+    --shadow-small: 1px 1px 0px var(--text-dark);
+    --shadow-medium: 2px 2px 0px var(--text-dark);
+    
+    /* Layout */
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    padding: 24px;
+}
+
+/* --- Header --- */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 0 20px;
+}
+
+.mode-switch {
+    background: var(--white);
+    border: var(--border-thin);
+    box-shadow: --shadow-small;
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    display: flex;
+    gap: 4px;
+}
+
+.nav-btn {
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    border: none;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+}
+
+.nav-btn.active {
+    background-color: var(--yellow);
+    border: var(--border-thin);
+}
+
+/* --- Dashboard Layout --- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card-dashboard {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    /* The specific 3D border look */
+    border-left: var(--border-thin);
+    border-top: var(--border-thin);
+    border-right: 4px solid var(--text-dark);
+    border-bottom: 4px solid var(--text-dark);
+    padding: 32px;
+}
+
+/* --- Toolbar --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn-outline {
+    padding: 8px 16px;
+    background: var(--white);
+    border: var(--border-thin);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.divider {
+    height: 1px;
+    background-color: var(--text-dark);
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+/* --- Card Grid --- */
+.card-grid {
+    display: grid;
+    /* Responsive grid: min 350px width per card */
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+/* --- Individual Flashcard Component --- */
+.flashcard {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    /* 3D Border Effect */
+    border-left: var(--border-thin);
+    border-top: var(--border-thin);
+    border-right: 3px solid var(--text-dark);
+    border-bottom: 3px solid var(--text-dark);
+    
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 260px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 16px;
+    border-bottom: var(--border-thin);
+}
+
+.card-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.card-body {
+    padding: 16px;
+    flex-grow: 1; /* Pushes footer down */
+    border-bottom: var(--border-thin);
+}
+
+.card-body .label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.card-body p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Card Footer */
+.card-footer {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    border: var(--border-thin);
+    box-shadow: var(--shadow-small);
+    background: var(--white);
+    margin-right: 12px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1;
+    border-left: 1px solid #eee; /* Divider illusion */
+    padding-left: 12px;
+}
+
+.progress-bar {
+    width: 60px;
+    height: 8px;
+    background: var(--white);
+    border: var(--border-thin);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    background-color: var(--text-dark);
+    border-radius: var(--radius-pill);
+}
+
+.score {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.card-menu {
+    cursor: pointer;
+    font-weight: bold;
+    padding: 4px;
+}
+
+/* --- Mastered State Variation --- */
+.flashcard.mastered .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--teal);
+    border: var(--border-thin);
+    box-shadow: var(--shadow-small);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    flex-grow: 1;
+    margin-left: 12px;
+}
+
+/* --- Create Button (Grid Item) --- */
+.create-card-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 260px;
+    border: 2px dashed var(--text-light);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    color: var(--text-light);
+    transition: background 0.2s;
+}
+
+.create-card-btn:hover {
+    background-color: rgba(0,0,0,0.02);
+    border-color: var(--text-dark);
+    color: var(--text-dark);
+}
+
+.create-card-btn .icon {
+    width: 40px;
+    height: 40px;
+    background: var(--yellow);
+    border: var(--border-thin);
+    box-shadow: var(--shadow-medium);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
